@@ -18,6 +18,14 @@ public class PasteDesignator : BaseDesignator
 
     public override bool DragDrawMeasurements => false;
 
+    public override bool AlwaysDoGuiControls => true;
+
+    public override void SelectedProcessInput(Event ev)
+    {
+        base.SelectedProcessInput(ev);
+        handleRotationShortcuts();
+    }
+
     private static void handleRotationShortcuts()
     {
         var rotationDirection = RotationDirection.None;
@@ -75,7 +83,6 @@ public class PasteDesignator : BaseDesignator
     public override void DoExtraGuiControls(float leftX, float bottomY)
     {
         var winRect = new Rect(leftX, bottomY - 90f, 200f, 90f);
-        handleRotationShortcuts();
         Find.WindowStack
             .ImmediateWindow(
                 73095,

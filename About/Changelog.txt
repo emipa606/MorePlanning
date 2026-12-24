@@ -1,5 +1,8 @@
 # Changelog for MorePlanning
 
+1.7.2 - Fixes middle-mouse rotation, based on the More Planning - 1.7 Rotation Fix-mod
+
+
 1.7.1 - Translation update
 Used DeepL to update translations for PortugueseBrazilian, SpanishLatin
 

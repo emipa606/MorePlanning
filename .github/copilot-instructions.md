@@ -1,99 +1,64 @@
 # GitHub Copilot Instructions for More Planning (Continued) Mod
 
 ## Mod Overview and Purpose
-
-**Mod Name:** More Planning (Continued)  
-**Mod Description:** An update to Alan Dariva and Usagirei's mod that adds new planning options to the Architect menu in RimWorld.
-
-**Purpose:**  
-This mod enhances the planning features in RimWorld by providing additional customization options, such as 10 customizable planning designations, the ability to show/hide planning designations, control planning opacity, and more.
+The More Planning (Continued) mod is an update to Alan Dariva's and Usagirei's original mod, designed to enhance the planning and architectural capabilities of the RimWorld game. It provides additional options in the "Architect" menu, allowing for more customizable planning designations. The mod has been updated to no longer require HugsLib as of version 1.6, thanks to contributions from Zaljerem.
 
 ## Key Features and Systems
+The More Planning (Continued) mod includes the following features:
 
-### Features
-- **10 Customizable Planning Designations:** Users can create and customize up to 10 different planning designations.
-- **Show/Hide Planning Designations:** Users can toggle the visibility of planning designations to better manage their layout.
-- **Control Planning Opacity:** Adjust the transparency of planning designations for better visibility on the map.
-- **Cut/Copy/Paste Planning Designations:** Allows users to manipulate planning designations using standard cut, copy, and paste functionalities.
-- **Remove Designations on Build/Deconstruct:** Users can choose whether planning designations should be removed when something is built or deconstructed on top of them.
-- **Shift Key Override:** Holding the shift key allows users to override other planning designations.
-
-### Systems
-- **Designation System:** Handles the creation, management, and visualization of planning designations.
-- **Harmony Patching:** Utilizes Harmony for patching existing RimWorld code to integrate new features seamlessly.
-- **XML Integration:** Uses XML definitions to define planning designations and other mod configurations.
+1. **10 Customizable Planning Designations**: Players can create and customize up to ten different planning designations.
+2. **Show/Hide Planning Designations**: Users can toggle the visibility of different planning designations as needed.
+3. **Control Planning Opacity**: Players can adjust the opacity of planning designations for better visibility.
+4. **Cut/Copy/Paste Planning Designations**: Users can perform standard clipboard operations on planning designations. On RimWorld 1.7, paste rotation and flip shortcuts run through `SelectedProcessInput`, independently of the Architect tab and object selection. `AlwaysDoGuiControls` keeps the rotation buttons available; `DoExtraGuiControls` must not also process shortcuts. Disable the companion More Planning - 1.7 Rotation Fix mod when testing this native fix.
+5. **Remove Designations on Build/Deconstruct**: An option to automatically remove planning designations when something is built or deconstructed on top of them.
+6. **Shift Key Override**: Holding the shift key allows users to override other planning designations.
 
 ## Coding Patterns and Conventions
-
-### C# Code Conventions
-- **Naming Conventions:** Use PascalCase for class names, methods, and properties. Use camelCase for local variables.
-- **Comments:** Write clear and concise comments to explain complex logic or non-obvious code sections.
-- **Error Handling:** Implement robust error handling to manage unexpected scenarios gracefully.
-- **Code Organization:** Organize code into logical namespaces and folders. Separate concerns into different classes and methods.
-
-### XML Code Conventions
-- **Structure:** Follow a consistent structure for XML files, ensuring all elements are properly nested and formatted.
-- **Attributes:** Use attributes to provide additional metadata or configuration options for elements.
-- **Comments:** Use XML comments to describe the purpose and functionality of different elements.
+- **Modular Design**: The mod is structured with separate modules for common functionalities and designators.
+- **Design Patterns**: Utilizes design patterns like Singleton for managing resources and designators.
+- **Code Comments**: Extensive comments in C# files to explain complex logic and functions.
+- **XML Definitions**: XML files are used to define mod-specific properties and behaviors.
 
 ## XML Integration
+The mod leverages XML files to define various aspects of the mod, including:
 
-**DesignationCategoryDef and DesignationDef:**
-- **DesignationCategoryDef:** Defines a category for planning designations. Example:
-  xml
-  <DesignationCategoryDef>
-    <label>Planning</label>
-    <defName>Planning</defName>
-  </DesignationCategoryDef>
-  
-
-- **DesignationDef:** Defines individual planning designations. Example:
-  xml
-  <DesignationDef>
-    <defName>PlanningDesignation1</defName>
-    <categoryDef>Planning</categoryDef>
-    <label>Planning Designation 1</label>
-    <description>Customizable planning designation.</description>
-  </DesignationDef>
-  
+1. **DesignationCategories.xml**: Defines categories for different planning designations.
+2. **Designators.xml**: Contains definitions for each of the 10 planning designations.
+3. **UpdateInfo.xml**: Provides update information and compatibility details.
 
 ## Harmony Patching
+Harmony is used to patch existing RimWorld methods and add new functionalities without modifying the original game code. The mod uses Harmony patches to:
 
-**Harmony Patch Example:**
-- **UpdateLegacy.cs:**
-  csharp
-  using HarmonyLib;
-  using RimWorld;
-  using Verse;
-
-  [HarmonyPatch(typeof(UpdateLegacy), "Update")]
-  public static class Patch_UpdateLegacy_Update
-  {
-      public static bool Prefix()
-      {
-          // Custom logic before the original method
-          Log.Message("Running custom logic in UpdateLegacy.Update");
-          return true; // Continue with original method
-      }
-  }
-  
+1. Add new designations to the Architect menu.
+2. Modify existing game behaviors to interact with the new planning designations.
+3. Implement custom logic for cut, copy, paste, and remove operations.
 
 ## Suggestions for Copilot
+To ensure effective collaboration with GitHub Copilot, consider the following suggestions:
 
-### C# Suggestions
-- **Code Completion:** Request Copilot to generate complete methods or classes based on partial code snippets.
-- **Error Handling:** Ask Copilot to add error handling to existing code to ensure robustness.
-- **Optimization:** Request Copilot to optimize existing code for better performance or readability.
+1. **Frequent Code Reviews**: Regularly review generated code to ensure it adheres to the mod's coding patterns and conventions.
+2. **Use of XML Templates**: Provide Copilot with XML templates for defining new designations and categories to maintain consistency.
+3. **Documentation**: Maintain detailed documentation of existing code and design patterns to help Copilot understand the mod's architecture.
+4. **Feedback Loop**: Incorporate Copilot's suggestions into the mod development process and provide feedback on the quality and relevance of the generated code.
 
-### XML Suggestions
-- **Definition Generation:** Ask Copilot to generate XML definitions for new planning designations.
-- **Structure Validation:** Request Copilot to validate XML structures and ensure proper nesting and formatting.
+By following these guidelines, developers can leverage GitHub Copilot's capabilities to enhance the More Planning (Continued) mod and maintain high-quality code standards.
 
-### Harmony Patching Suggestions
-- **Patch Generation:** Request Copilot to generate Harmony patches for existing RimWorld methods.
-- **Patch Validation:** Ask Copilot to validate Harmony patches to ensure they integrate correctly with the existing codebase.
+## Getting Started with Copilot in More Planning (Continued)
+1. **Set Up Copilot**: Follow the GitHub Copilot setup instructions to integrate Copilot into your development environment.
+2. **Explore Existing Code**: Familiarize yourself with the existing codebase and its structure to understand how Copilot can assist in development.
+3. **Use XML Templates**: Use provided XML templates to generate new designations and categories efficiently.
+4. **Implement Harmony Patches**: Use Copilot to generate Harmony patches for extending game functionality without modifying the original codebase.
+5. **Continuous Integration**: Regularly update Copilot with the latest code changes to ensure it remains aligned with the mod's development needs.
 
-By following these guidelines and utilizing GitHub Copilot's suggestions, you can enhance your development process and ensure that your mod remains up-to-date and well-maintained.
+## Troubleshooting
+If you encounter any issues while working with Copilot or integrating it into the More Planning (Continued) mod, consider the following steps:
+
+1. **Check for Errors**: Ensure that all dependencies, including Harmony and XML files, are correctly set up.
+2. **Review Logs**: Use the Log Uploader to review logs and identify any errors or issues.
+3. **Discord Support**: Utilize the Discord-channel for error-reporting and seek assistance from the community.
+4. **Community Contributions**: Encourage community contributions, such as translations and bug fixes, to enhance the mod's functionality.
+
+By following these guidelines and leveraging GitHub Copilot, developers can efficiently enhance the More Planning (Continued) mod and improve the overall planning experience in RimWorld.
 
 ## Project Solution Guidelines
 - Relevant mod XML files are included as Solution Items under the solution folder named XML, these can be read and modified from within the solution.
@@ -104,9 +69,19 @@ By following these guidelines and utilizing GitHub Copilot's suggestions, you ca
 - For any new documentation, update this copilot-instructions.md file rather than creating separate documentation files.
 
 
+## Temporary files
+
+- Do not create temporary files, build output, test artifacts, or Copilot session
+  folders inside the mod root.
+- Store temporary artifacts under `%USERPROFILE%\CopilotTemp\[modname]`.
+- Direct build and test output there as well, without changing project settings.
+- Clean up task-specific temporary artifacts when finished.
+
 ## Hard rules (must follow)
 - Do NOT run commands that modify the repo (no git commit, git apply, dotnet format) unless explicitly asked.
 - Prefer minimal reads: read only the smallest code region needed (around the suspicious lines).
-- When mentioning SonarQube issues, automatically use the SonarQube MCP service to fetch and address issues instead of making inferred fixes without querying SonarQube first.
-- When mentioning the rimworld log, automatically use the Rimworld MCP service to fetch the log.
+- Use SonarQubeMCP to query SonarQube issues and quality gates for this project before addressing SonarQube findings.
+- Use RimworldMCP to inspect RimWorld logs, exceptions, loaded mods, and game definitions when relevant.
+- Use ModIssuesMCP's `get_mod_issues` tool to retrieve this mod's Trello issues when requested. Pass the absolute mod root containing `About\About.xml` as `mod_path`, not the `Source` folder; if unsure, ask the user. Check the freshness metadata; cached issues may not be current.
+- MCP tools may require enabling or approval in Visual Studio. Report unavailable tools or errors rather than guessing results.
 
